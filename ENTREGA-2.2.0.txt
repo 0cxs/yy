@@ -1,0 +1,91 @@
+RINOTRIGGER 2.2.0 — DETECCIÓN, DIAGNÓSTICO Y REPRODUCCIÓN
+
+1. BANCO REPRODUCIBLE
+16 imágenes sintéticas etiquetadas: tono cercano, sombra moderada, bordes,
+contorno hueco, centros desplazados, ruido, fondo uniforme y regiones laterales.
+200 variaciones adicionales generadas con otra semilla fija. JSON reproducible
+en tests/fixtures/vision-reference.json; informe en VISION-VALIDATION.json.
+
+2. RECONOCIMIENTO DE COLOR
+Se mantiene la comparación circular HSV y se añade ampliación local de bordes
+solo para componentes con muestras estrictas. Se respeta la exclusión de mirilla.
+No hay aprendizaje automático de fondo ni ajuste silencioso de tolerancias.
+
+3. FORMA Y DISTRIBUCIÓN
+Componentes conectados de ocho vecinos, tamaño mínimo, distancia al centro,
+proporción área/perímetro y rechazo de color excesivamente extendido (>65%).
+Regiones laterales separadas no se combinan en un supuesto objetivo central.
+
+4. ESTABILIDAD
+Al menos dos fotogramas coherentes en modo filtrado; respeta valores superiores
+del perfil. Reinicia continuidad al perder región, cambiar contexto, saltar
+la posición o superar 100 ms entre muestras.
+
+5. PUNTUACIÓN EXPLICABLE
+Puntuación 0–100 de afinidad cromática, centrado, muestras y ocupación del área.
+Umbral 65, acompañado de condiciones de geometría. Motivos de rechazo visibles.
+Es una heurística, no una probabilidad de acierto calibrada.
+
+6. PRECISIÓN DEL PUNTO
+Punto propuesto situado dentro de la región, incluso si el centro geométrico
+cae en un hueco. Comparación offline de centro de captura, centro geométrico
+y punto de región frente a referencias editables con un clic sobre el recorte.
+No se mueve automáticamente el cursor al punto propuesto. El clic real conserva
+la ubicación existente; mejoran las condiciones para decidir cuándo enviarlo.
+
+7. LATENCIA
+Captura, análisis, antigüedad de decisión y último envío medidos por separado.
+Benchmark del análisis en 31, 51 y 81 px, con región simple y ruido abundante.
+Optimización: descartar componentes alejados antes de crear máscaras completas.
+Los tiempos son de este equipo y carga; no miden recepción dentro de un juego.
+
+8. DIAGNÓSTICO VISUAL
+Región seleccionada, punto propuesto, puntuación, motivos y continuidad.
+Superposición opcional en Vista en directo; los RGB originales se conservan.
+Control de filtrado independiente por perfil y ayuda contextual.
+
+9. REPRODUCCIÓN
+Laboratorio con importación de recortes y sesiones, grabación explícita de unos
+3 segundos (máximo 32 muestras), etiquetas, comparación, selección de fotograma
+y exportación de sesión/informe. Configuración congelada por sesión y hash del
+conjunto de datos. La reproducción no captura ni envía entradas.
+
+CORRECCIONES DEL MOTOR
+- Mínimo del anillo aplicado realmente a la decisión, con redondeo hacia arriba.
+- Desactivar los requisitos de encierro no convierte una imagen vacía en positiva.
+- Cancelación del clic pendiente al perder detección; no se reprograma un pendiente.
+- Invalidación ante excepción, pausa, cambio de configuración o contexto.
+- Comprobación de generación de pausa y estado antes del envío.
+- Una pulsación rechazada produce error y mantiene el contexto para liberar.
+- El tiempo de liberación se comprueba con el reloj actual, no con el del inicio
+  del ciclo de captura.
+
+RESULTADOS Y LÍMITES
+Banco de 16 casos: filtro 7 positivos correctos, 9 negativos correctos,
+0 falsos positivos y 0 omisiones. Base corregida: 1 falso positivo.
+200 variaciones adicionales: 100 positivos y 100 negativos correctos.
+Son imágenes sintéticas sencillas; no constituyen una muestra representativa
+del juego. No hay recortes reales etiquetados en esta entrega.
+
+La precisión del punto se compara en simulación; no se ha validado recepción
+de clics ni precisión real de puntería. Color y geometría no identifican por sí
+solos la naturaleza del objeto. No se promete perfección.
+
+La grabación toma la previsualización (~10 Hz); no conserva todos los fotogramas
+del motor. Los huecos mayores de 100 ms reinician estabilidad; no se ocultan ni
+se interpolan. La grabación sirve para analizar imágenes, no para certificar
+la respuesta temporal del motor a su frecuencia completa.
+
+VALIDACIÓN
+84 pruebas Python, 8 JavaScript y 29 de navegador: 121 casos automatizados.
+Pruebas nuevas: envoltura del tono, exclusión, regiones huecas, lados separados,
+anillo, destellos, interrupciones, entradas rechazadas, reproducción determinista,
+datos malformados y ciclo real con captura/envío simulados, incluida pausa rápida.
+Análisis estático, mypy, Ruff y repetición de Python desde el ZIP extraído.
+
+USO
+El filtro queda desactivado por defecto para conservar el perfil anterior.
+Actívalo en Vista en directo después de comparar tus recortes en el laboratorio.
+Los JSON exportados contienen píxeles y ajustes: revísalos antes de compartirlos.
+La configuración personal existente no se modifica para las pruebas.
+Distribución: dist/RinoTrigger-2.2.0.zip y dist/RinoTrigger-2.2.0.sha256.

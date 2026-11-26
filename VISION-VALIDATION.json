@@ -1,0 +1,71 @@
+{
+  "metrics": {
+    "legacy": {
+      "tp": 7,
+      "fp": 1,
+      "tn": 8,
+      "fn": 0,
+      "precision": 0.875,
+      "recall": 1.0
+    },
+    "filtered": {
+      "tp": 7,
+      "fp": 0,
+      "tn": 9,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  },
+  "point_error_px": {
+    "capture_center": 0.5,
+    "centroid": 0.08333333333333333,
+    "region_point": 0.0
+  },
+  "analysis_ms": {
+    "median": 0.753,
+    "p95": 1.609
+  },
+  "dataset_sha256": "9933d4666314d3f4ec34d594aa489b64e47bdd056970d7c27b3c204df9f150db",
+  "scope": "Offline: no captura ni entrada. M\u00e9tricas espaciales sobre etiquetas; estabilidad separada. Puntuaci\u00f3n heur\u00edstica, no probabilidad.",
+  "synthetic_only": true,
+  "real_labeled_frames": 0,
+  "benchmark": {
+    "31px_target": {
+      "median_ms": 0.899,
+      "p95_ms": 1.169,
+      "samples": 80
+    },
+    "31px_noise": {
+      "median_ms": 1.242,
+      "p95_ms": 1.633,
+      "samples": 80
+    },
+    "51px_target": {
+      "median_ms": 1.45,
+      "p95_ms": 1.949,
+      "samples": 80
+    },
+    "51px_noise": {
+      "median_ms": 3.176,
+      "p95_ms": 3.946,
+      "samples": 80
+    },
+    "81px_target": {
+      "median_ms": 2.367,
+      "p95_ms": 3.198,
+      "samples": 80
+    },
+    "81px_noise": {
+      "median_ms": 7.735,
+      "p95_ms": 9.106,
+      "samples": 80
+    }
+  },
+  "generated_variations": {
+    "tp": 100,
+    "fp": 0,
+    "tn": 100,
+    "fn": 0
+  }
+}

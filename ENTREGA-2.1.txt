@@ -1,0 +1,67 @@
+RINOTRIGGER 2.1.0 — ENTREGA DE EXPERIENCIA
+Fecha: 12 de noviembre de 2026
+
+Alcance: las 15 ideas aceptadas y un extra, implementados en el proyecto.
+Los informes 1–50, 51–80 y 81–110 describen entregas anteriores.
+
+1. Modo básico y experto: preferencia local; búsqueda abre controles avanzados.
+2. Buscador de ajustes: encuentra nombres y ayuda, abre el panel y enfoca el control.
+3. Ayuda contextual: explicación desplegable, unidades y límites disponibles.
+4. Primer inicio: ubicación, preparación de copia de configuración/perfiles,
+   comprobaciones pasivas y demostración sintética. Se puede reabrir.
+5. Borradores: revisión explícita, descarte, recuperación tras recarga y conflictos.
+   Las ediciones hechas durante un guardado quedan pendientes de otra revisión.
+6. Espacios: selección de perfiles y preferencias; apertura mediante copias;
+   eliminación independiente de los perfiles actuales. Máximo 20 espacios.
+7. Historial visual: fecha, origen, valores anteriores/nuevos y persistencia.
+   Acotado a 300 registros y unos 2 MiB. Error de auditoría visible en salud.
+8. Papelera: recuperación como copia; 30 días y hasta 100 perfiles eliminados.
+9. Paleta: Ctrl+K, búsqueda y navegación con teclado, comandos y perfiles.
+10. Personalización: densidad, texto de 12–20 px, orden de paneles y restablecer.
+11. Temas: oscuro, claro y alto contraste, con distribución adaptable.
+12. Notificaciones: información y errores, deduplicación y limpieza; 100 por sesión.
+13. Salud: CPU del proceso respecto al equipo, memoria, hilos, latencia HTTP,
+    duración del último guardado y fallos recientes. Sin iniciar captura ni entrada.
+14. Soporte: opciones explícitas, vista previa y exportación de esa misma vista;
+    errores opcionales con ocultación de rutas y correos; sin configuración personal.
+15. Actualización local: ZIP y SHA-256 esperado, manifiesto y archivos verificados,
+    compatibilidad, rechazo de rutas peligrosas y alias Windows, revisión previa,
+    copia de seguridad, instalación explícita y comando para reiniciar con tus datos.
+Extra: recorrido guiado de cinco pasos, reabrible, sin ejecutar acciones externas.
+
+CORRECCIONES ADICIONALES
+- El historial de operaciones vuelve a cargarse tras reiniciar.
+- Los perfiles importados no repiten nombres de presets sin metadatos explícitos.
+- Reintentar una revisión multipart recupera el mismo paquete preparado.
+- Un paquete alterado después de revisarlo se rechaza antes de ejecutar.
+- Repetir una instalación terminada no vuelve a ejecutar el instalador en la sesión.
+- La espera de operaciones cubre la duración máxima de una instalación.
+- Corregido el estrechamiento del diseño móvil causado por el botón flotante.
+- Mejorado el contraste de botones y el escalado de texto en el tema claro.
+
+VALIDACIÓN
+66 pruebas Python, 8 JavaScript y 26 de navegador: 100 casos.
+Análisis de símbolos/sintaxis, mypy y Ruff.
+Construcción determinista, comprobación de hashes y repetición de las 66 pruebas
+Python desde el ZIP extraído. Capturas en test-results y reporte Playwright local.
+Prueba instrumentada de 60 segundos y 200 perfiles: PERFORMANCE-2.1.json.
+PERFORMANCE.json conserva la medición histórica de la versión anterior.
+Las pruebas del actualizador simulan la ejecución del instalador; cubren éxito,
+fallo, copia previa, conservación de datos, reintentos y alteración del paquete.
+No se ha probado una actualización contra un paquete futuro de terceros.
+
+DATOS Y USO
+config.json se conserva; backup/config-before-2.1.json contiene la copia inicial.
+Preferencias y borradores pertenecen al navegador/origen; notificaciones a la página.
+Espacios, papelera e historial se guardan junto al archivo de configuración.
+El asistente copia configuración y perfiles a otra carpeta, sin trasladar los
+historiales ni cambiar el proceso abierto. Muestra el comando de próximo inicio.
+El actualizador conserva hasta tres revisiones por proceso. Tras cerrar, los
+archivos de preparación quedan en datos/updates; hay que revisar de nuevo el ZIP.
+Los informes y pruebas no certifican funcionamiento dentro de un juego.
+
+ENTREGABLES
+Código, documentación y pruebas en esta carpeta.
+dist/RinoTrigger-2.1.0.zip y dist/RinoTrigger-2.1.0.sha256.
+README.md explica instalación y uso. No es un ejecutable autónomo firmado.
+Publicación externa, firma y alojamiento no forman parte de estas 15 ideas.

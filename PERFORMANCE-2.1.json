@@ -1,0 +1,19 @@
+{
+  "seconds": 60.059799599999906,
+  "profiles": 200,
+  "requests": 2301,
+  "status": {
+    "median_ms": 11.058700000148747,
+    "p95_ms": 15.146500000128071,
+    "max_ms": 29.06910000001517
+  },
+  "save": {
+    "median_ms": 296.4150000000245,
+    "p95_ms": 345.64660000000913,
+    "max_ms": 361.6869999998471
+  },
+  "python_current_bytes": 1125275,
+  "python_peak_bytes": 3267997,
+  "cpu_one_core_percent": 96.07611977446574,
+  "scope": "API/persistence soak with tracing overhead; no capture/input; not a multi-day certification"
+}

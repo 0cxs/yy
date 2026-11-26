@@ -1,0 +1,23 @@
+REVISIÓN DE INTERFAZ — RinoTrigger 2.1
+
+Alcance: presentación, navegación y distribución de los controles existentes.
+
+- Estado y guardado al principio de la pantalla.
+- Barra compacta para modo de uso, búsqueda y acceso rápido.
+- Bienvenida breve que puede descartarse.
+- Monitor y perfil activo antes de personalización y mantenimiento.
+- Navegación por tareas, sección activa y enfoque accesible con teclado.
+- Perfiles distribuidos en tarjetas, con acciones secundarias menos prominentes.
+- Personalización y soporte en espacios separados.
+- Identidad visual Rino: acento rojo, superficies discretas, tipografía jerarquizada.
+- Ajustes de escritorio, pantallas pequeñas y tres temas.
+
+Archivos: static/interface.js, static/interface.css, static/experience.js,
+templates/index.html. Se reutilizan los eventos y controles existentes.
+
+Validación: 26 pruebas de navegador superadas en la revisión de UI.
+Capturas en test-results; ui-desktop.png muestra la vista inicial.
+
+Estos cambios están en el código del proyecto. El ZIP de la entrega 2.1.0
+anterior permanece como archivo histórico; no contiene esta revisión visual.
+Para ver la revisión usa el proyecto actualizado y recarga la página.

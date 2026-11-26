@@ -1,0 +1,51 @@
+RinoTrigger 3.0.0 / Studio
+
+ALCANCE
+Revisión de regresiones de 2.2, restablecimiento de configuración y rediseño por tareas.
+No es posible demostrar ausencia de todos los bugs ni garantizar detección perfecta en cualquier imagen.
+
+CORRECCIONES
+- El retardo cero funciona incluso cuando el reloj simulado comienza en cero.
+- Al invalidar el contexto se descarta también el cooldown anterior.
+- Se revalida antigüedad de captura (100 ms) y foco justo antes de pulsar, además de perfil, pausa y cierre.
+- La interfaz borra también el canvas y la muestra de color al perder la captura, desconectarse o desactivar la vista.
+- Un error del monitor limpia la captura y el diagnóstico para no presentar datos antiguos como actuales.
+- El estado deja de decir listo cuando la región no cumple los criterios heredados.
+- El banco sintético fija el color de sus imágenes y no depende del tono de fábrica.
+- El servidor de pruebas elimina metadatos de captura al reiniciar cada escenario.
+- Búsqueda y recorrido guiado abren la vista que contiene su objetivo; la navegación conserva el destino al recargar.
+- Eliminado el observador de navegación por scroll y el orden de paneles, incompatibles con vistas separadas.
+
+FÁBRICA
+Color de la instalación reciente: #ff0002, tono 359,4 grados, tolerancia 8 grados.
+El proyecto anterior usaba #ff4655: copia conservada en backup/config-before-3.0.json.
+Reacción, cooldown, demora extra, probabilidad de fallo y variación de posición: 0 en los tres presets.
+Pulsación nominal fija de 5 ms: la liberación ocurre en el siguiente ciclo disponible, no es una garantía de 5 ms físicos.
+Captura rifle 31 px, núcleo 5, interior 4, mínimo 4 píxeles, saturación 50 %, brillo 35 %.
+Arranque pausado, foco obligatorio, sin mover cursor ni forzar foco. Lateral 1, F8, F7.
+Filtrado mejorado opcional: requiere al menos dos fotogramas. Sniper conserva dos fotogramas estables.
+La configuración es una base reproducible, no una calibración universal para todas las pantallas.
+Archivo distribuido: factory-config.json. Las actualizaciones del instalador conservan configuraciones existentes.
+
+INTERFAZ
+Cinco vistas: Monitor, Perfiles, Laboratorio, Ajustes y Ayuda.
+Barra lateral oscura, superficies claras, estado global, captura sobre fondo oscuro y ayudas desplegables compactas.
+Tema claro por defecto para usuarios nuevos; preferencias existentes de tema se respetan.
+Oscuro, contraste, texto ampliado, navegación por teclado, búsqueda y pausa global conservados.
+Referencias consultadas: G HUB (perfiles/contexto) y SteelSeries GG (secciones por tarea).
+https://www.logitechg.com/en-gb/software/guides/g-hub-basics
+https://support.steelseries.com/hc/en-us/articles/25015904433677-Getting-to-know-the-GG-app
+No se afirma superioridad de rendimiento sobre estos productos ni se copian sus recursos gráficos.
+
+VALIDACIÓN
+La compilación de entrega exige: análisis estático, mypy, ruff, 88 pruebas Python, 8 Node y 33 de navegador Edge.
+Repite las pruebas Python desde el ZIP extraído; verifica SHA256 de cada archivo y empaquetado reproducible.
+Capturas en test-results: escritorio, portátil, móvil, escalados 125/150 %, temas claro, oscuro y contraste.
+Pruebas específicas nuevas: demora cero, cambio de contexto, coherencia de presets, archivo de fábrica,
+limpieza tras error, vistas exclusivas, recarga del destino y ayudas sin solapamientos en tres anchuras.
+El manifiesto y dist/validation.json certifican el paquete generado; los registros completos quedan en test-results.
+
+LÍMITES
+Captura y envío reales dentro del juego no certificados. Las pruebas del monitor usan entradas y captura simuladas.
+No se añadieron funciones ajenas a esta revisión para reducir el riesgo de nuevas regresiones.
+Latencia de captura, análisis, sistema y recepción sigue existiendo con reacción configurada a cero.

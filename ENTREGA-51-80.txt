@@ -1,0 +1,53 @@
+ENTREGA 51–80 · RinoTrigger 1.9.0
+Fecha: 11/11/2026
+
+51. Nombres de copia limitados a 100 caracteres incluyendo sufijo; unicidad.
+52. Límite común de 200 perfiles incluyendo presets, al crear y cargar.
+53. Prohibido cambiar el identificador de perfil mediante parche genérico.
+54. Contrato común de validación al escribir y volver a cargar documentos.
+55. Recuperación parcial: conserva registros válidos y protege el original.
+56. Servicio común de modificación para API, perfiles, atajos y monitor.
+57. Copias profundas de configuración; colores sin referencias compartidas.
+58. Estado HTTP coherente con perfil, activación y revisión de una instantánea.
+59. Respuesta 409 ocupado inmediata ante escrituras concurrentes incompatibles.
+60. Borradores ligados al perfil y revisión; protección al cambiar perfil durante edición.
+61. Atajos distintos; selector de atajo de perfil y opción de desactivación.
+62. Cancelación solicitada o posterior al inicio de aplicación; no promete deshacer.
+63. Resultados estructurados: success, no_result, failure y cancelled.
+64. Recuperación de operación al recargar e historial reciente en memoria.
+65. Botón independiente Pausar ahora disponible durante operaciones.
+66. Elevación con resultado visible, error y espera de reconexión.
+67. Atajos por flanco: mantener pulsado no detiene el monitor.
+68. Supervisor observa procesamiento correcto y errores consecutivos.
+69. Cierre registra hilos pendientes, resultado de operaciones y guardado.
+70. Resolución de conflictos por campo; impide trasladar borradores a otro perfil.
+71. Revisiones incluyen valores y metadatos de perfiles para sincronizar pestañas.
+72. Nombres de perfil visibles en lugar de identificadores internos.
+73. Una fila de perfiles rápidos y reintento condicionado a cambios/errores.
+74. Aviso de administrador ligado a errores observados; seguimiento incompleto retirado.
+75. Diagnóstico de arranque, carga inicial y exportación de datos seleccionados.
+76. Pruebas de nombres 99/100, copias sucesivas, capacidad máxima y documentos mixtos.
+77. Bucle real con captura/entrada simuladas; errores, teclas mantenidas y liberación de recursos.
+78. Navegador: dos pestañas, respuesta perdida, guardado lento, sesión renovada, cancelación y perfil durante edición.
+79. Imports explícitos, tipos en servicio y frontera común de publicación de estado; comprobador estático.
+80. Entorno virtual limpio, dependencias fijadas, instalador, lanzador, versión y distribución con pruebas previas obligatorias.
+
+VALIDACIÓN
+33 pruebas Python, 7 JavaScript y 15 navegador (55 total).
+Comprobación de imports/símbolos Python y sintaxis JavaScript.
+Instalación limpia en .venv-release con Python 3.15.2, sin paquetes globales.
+Edge sin ventana visible; servidor de pruebas independiente en 8091.
+La batería de distribución debe pasar antes de crear el ZIP.
+Capturas: test-results/. Informe de navegador: playwright-report/index.html.
+Manifest de distribución: dist/validation.json y huella SHA-256 junto al ZIP.
+
+ALCANCE Y LIMITACIONES
+No se probó con un juego real ni se aceptó UAC. Entrada, captura y coordinación de reinicio se validan mediante simulaciones donde corresponde.
+El historial de operaciones vive durante el proceso, no sobrevive a reiniciar el servidor.
+Cancelar no revierte efectos ya iniciados. Una llamada nativa bloqueada debe retornar.
+Las pruebas estáticas no equivalen a un análisis completo de tipos ni a certificación de Windows/Python distintos del entorno indicado.
+El ZIP es una distribución de código instalable, no un EXE autónomo firmado.
+No se ha cambiado la configuración personal del proyecto; copia previa: backup/config-before-51-80.json.
+
+OBSERVACIÓN DEL EQUIPO
+El puerto 8080 está ocupado (WinError 10048). El lanzador lo detecta antes de iniciar el monitor. No se ha detenido el proceso que lo ocupa. Cierra la instancia anterior antes de iniciar la nueva versión. La comprobación de dependencias del instalador funciona independientemente de este puerto.

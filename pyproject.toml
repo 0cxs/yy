@@ -1,0 +1,18 @@
+[tool.mypy]
+python_version = "3.15"
+check_untyped_defs = true
+ignore_missing_imports = true
+warn_unused_ignores = true
+files = ["rinotrigger", "operations.py", "app.py", "launcher.py", "demo.py"]
+
+[[tool.mypy.overrides]]
+module = ["rinotrigger.runtime", "rinotrigger.contracts"]
+disallow_untyped_defs = true
+
+[tool.ruff]
+target-version = "py315"
+line-length = 110
+exclude = [".venv", ".venv-release", "node_modules", "dist", "backup"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]

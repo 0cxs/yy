@@ -1,0 +1,15 @@
+RinoTrigger 3.2.0 — Obsidiana Esencial
+
+Interfaz basada en el boceto aprobado, con tres columnas abiertas, visor de
+220 × 220 px, cabecera única y divisores estructurales mínimos.
+Búsqueda, perfil y pausa permanecen accesibles en la cabecera.
+Opciones secundarias agrupadas en desplegables; textos y jerarquía simplificados.
+Diseño adaptable, temas claro/oscuro/contraste y foco de teclado visible.
+Se conservan los controles y sus manejadores existentes.
+Motor y configuración de fábrica sin cambios respecto a 3.1.0.
+La instalación conserva la configuración personal.
+
+Skill investigada, descargada y aplicada: frontend-design de Anthropic.
+https://github.com/anthropics/skills/tree/main/skills/frontend-design
+Plan de diseño: design/DESIGN-SYSTEM-3.2.txt.
+Validaciones y huellas del paquete: dist/validation.json y BUILD-MANIFEST.json.

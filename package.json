@@ -1,0 +1,13 @@
+{
+  "name": "rinotrigger-ui",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "format": "prettier --write static/*.js static/*.css",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.56.1",
+    "prettier": "3.6.2"
+  }
+}

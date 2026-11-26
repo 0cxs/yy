@@ -1,0 +1,24 @@
+RINOTRIGGER 2.1.1 — REVISIÓN VISUAL
+
+Incluye la reorganización de interfaz de UI-2.1.txt, antes disponible solo
+en el proyecto, y los siguientes cambios:
+
+- Textos concretos: Monitor y perfiles, Perfil activo, Biblioteca de perfiles,
+  Preferencias de interfaz y Espacios, historial y papelera.
+- Descripciones que indican el contenido o la acción disponible.
+- Versión visible vinculada a la versión real del programa.
+- Vista en directo: marco de captura con cabecera y leyenda, indicadores
+  agrupados y superficie diferenciada para los ajustes de detección.
+- Adaptación del panel a móvil y a los temas claro, oscuro y alto contraste.
+
+No cambia la lógica de captura, los valores de detección ni los controles.
+La imagen de captura no recibe filtros, máscaras ni efectos decorativos.
+
+Distribución: dist/RinoTrigger-2.1.1.zip y su archivo .sha256.
+El actualizador local de 2.1 puede revisar e instalar esta versión.
+El SHA-256 esperado está en RinoTrigger-2.1.1.sha256.
+
+Validación de entrega: sintaxis, mypy, Ruff, 66 pruebas Python,
+8 JavaScript y 26 de navegador; repetición de las 66 Python desde el ZIP.
+Las pruebas utilizan datos aislados y no ejecutan acciones dentro de un juego.
+Los informes 2.1 y anteriores se conservan como documentación histórica.

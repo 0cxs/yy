@@ -1,0 +1,16 @@
+RinoTrigger 3.1.0 — Obsidiana
+
+Implementación del boceto design/ui-concepts/05-obsidiana-fusion-actual.png.
+Tres columnas: vista en directo, detección y perfil activo. Navegación con iconos SVG.
+Visor de 220 × 220 px frente a 380 × 380 px: 33,5 % de superficie.
+Se conserva la resolución de captura configurada. Solo cambia el tamaño visual del canvas.
+Tema oscuro Obsidiana aplicado una vez al actualizar; después se respeta la elección del usuario.
+Temas claro y contraste, ayudas, búsqueda, borradores, perfiles, operaciones y pausa conservados.
+Adaptación a dos columnas en portátil y una columna en pantallas estrechas.
+No se cambia la lógica de detección, envío, valores de fábrica ni configuración guardada.
+El boceto usaba «Duración» en una métrica que realmente mide desvío; se mantiene la etiqueta correcta.
+Los controles de color y diagnóstico permanecen disponibles aunque el boceto no los mostraba todos.
+
+Validación de entrega: análisis estático, mypy, ruff, Python, Node y navegador Edge.
+El paquete se verifica por hashes y vuelve a ejecutar Python tras extraerse.
+Capturas reales de la UI con datos sintéticos disponibles en test-results.

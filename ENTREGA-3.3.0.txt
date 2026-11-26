@@ -1,0 +1,10 @@
+RinoTrigger 3.3.0
+Intervalos iniciales por perfil: rifle 150 ms, pistol 220 ms, sniper 400 ms.
+Primer clic sin retardo artificial; pulsación fija de 5 ms, sin variación aleatoria.
+Color #ff0002 y detección conservados. Inicio desactivado y foco requerido.
+Son valores iniciales ajustables, no una calibración universal ni una garantía de precisión.
+Corrección: el intervalo se cuenta desde la emisión de la orden, no su hora prevista.
+Una orden cancelada antes de emitirse no consume intervalo.
+config.json y factory-config.json contienen la misma configuración de fábrica.
+La configuración anterior del proyecto se guarda en backup/config-before-3.3.json.
+UI Obsidiana Esencial conservada.

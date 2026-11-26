@@ -1,0 +1,55 @@
+ENTREGA 81–110 · RinoTrigger 2.0.0
+Fecha: 11/11/2026
+
+81. Generación de pausa: rechaza activaciones anteriores y evita adoptar confirmaciones antiguas.
+82. Liberación de entradas independiente del procesamiento del frame; conserva contexto para reintentar.
+83. Descarte único de borrador, perfil, temporizador y resolvedor.
+84. Edición bloqueada durante resolución de conflictos.
+85. Bloqueo equivalente al recuperar operaciones tras recarga.
+86. Fases y banderas separadas: aplicación iniciada, aplicada y persistida.
+87. Reserva de configuración comprobada también por el servicio mediante contexto de operación.
+88. Fase de drenaje al cerrar y plazo común para esperar hilos.
+89. Revisión obligatoria en cambios de perfiles/recuperación e identificadores de reintento con caché acotada en memoria.
+90. Archivos de versión futura protegidos contra escritura; formato antiguo plano sigue admitido.
+91. Importación validada/previsualizada con selección; exportación del perfil activo.
+92. Copias acotadas, comparación, restauración completa o recuperación de un perfil.
+93. Deshacer/rehacer parámetros por perfil, hasta 30 pasos durante la sesión.
+94. Biblioteca con búsqueda, ordenación, favoritos, notas y preset de origen.
+95. Comparación de diferencias entre perfiles.
+96. Demostración con datos sintéticos y acciones nativas bloqueadas.
+97. Diagnóstico guiado de dependencias, datos, persistencia y monitor.
+98. Historial de operaciones actualizado y resumen persistente de hasta 50 registros.
+99. Errores asociados al campo y aviso de normalización de valores.
+100. Diálogos HTML con foco, Escape y navegación por teclado; pausa adaptada a pantalla estrecha.
+101. Modelo de estado UI separado en confirmado, borrador, guardado, vista y operación.
+102. Contratos tipados, Mypy y Ruff; formato Python y JavaScript.
+103. Componentes separados para captura, planificación pendiente y gestión/liberación de entradas.
+104. Pruebas de entrada simulada: pulsación parcial, liberación fallida, pausa y cancelación.
+105. Pruebas con barreras/eventos, reintentos y conflictos; nuevos escenarios de navegador.
+106. Herramienta de prueba sostenida con 200 perfiles y medición de CPU, memoria y latencia; resultados en PERFORMANCE.json.
+107. Flujo de CI de Windows preparado con pruebas y artefactos; pendiente de ejecutarse en un repositorio remoto.
+108. ZIP determinista, manifiesto, huella y pruebas sobre contenido extraído.
+109. Instalador por usuario, datos separados, reparación, conservación de versiones y desinstalación que preserva datos.
+110. Bloqueo de instancia por carpeta, identidad comprobada, puerto configurable y selección de versión anterior.
+
+VALIDACIÓN Y EVIDENCIA
+Pruebas unitarias/API: tests/. Navegador: tests/browser/.
+Pruebas de instalación ejecutadas dentro de .installation-test, sin iniciar la aplicación real.
+Instalación limpia y reinstalación finalizadas; huella de los datos conservada.
+Selección de versión anterior probada con un directorio de versión simulado; no se ejecutó una versión antigua real.
+Desinstalación de 2.0.0 de prueba completada; datos conservados.
+La configuración original del proyecto no se modificó; respaldo: backup/config-before-81-110.json.
+Batería de entrega: 52 pruebas Python, 7 JavaScript y 19 navegador (78 casos). El manifiesto de validación confirma que la generación final ha pasado las comprobaciones.
+Resultados definitivos de publicación local: dist/validation.json. Manifiesto dentro del ZIP.
+
+LÍMITES Y DECISIONES PENDIENTES
+El cierre limita la espera de hilos, pero una llamada nativa o de disco no se puede interrumpir de forma segura desde Python.
+La deduplicación de peticiones dura el proceso; después de reiniciar hay que comprobar el resultado antes de repetir una acción.
+Deshacer/rehacer se limita a parámetros de perfil; no revierte entradas ni procesos externos.
+La prueba sostenida mide API/persistencia con instrumentación, no juego real ni varios días de uso.
+La distribución requiere Python 3.15 x64; no es un EXE autónomo. Se ha elegido un instalador por usuario reparable con versiones conservadas.
+Firma de código, certificado, alojamiento y publicación externa requieren decisión del usuario. No se ha publicado nada.
+El flujo de CI está configurado, no ejecutado remotamente. No se ha probado el juego ni aceptado un diálogo UAC.
+
+PRUEBA SOSTENIDA
+300,09 segundos; 200 perfiles; 12.481 consultas de estado y guardados periódicos. Mediana estado 11,12 ms, p95 15,04 ms; mediana guardado 249,40 ms, p95 298,93 ms. Memoria Python máxima instrumentada 3.350.970 bytes. Carga intensiva sin pausas, con trazado de memoria; estos valores no equivalen al consumo de uso normal.
